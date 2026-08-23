@@ -1,6 +1,7 @@
 import {
   EllipsisVertical,
   Flag,
+  LogOut,
   Menu,
   Mic,
   Moon,
@@ -62,7 +63,7 @@ function YouTubeLogo() {
 function Header({ onMenuClick, searchValue, setSearchValue, theme, setTheme }) {
   const navigate = useNavigate();
 
-  const { user } = useAppAuth();
+  const { user, logout } = useAppAuth();
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -163,6 +164,7 @@ function Header({ onMenuClick, searchValue, setSearchValue, theme, setTheme }) {
             onClick={() => navigate("/upload")}
           >
             <UploadCloud className="mr-2 size-5" />
+
             <span className="hidden sm:inline">Create</span>
           </Button>
 
@@ -173,6 +175,7 @@ function Header({ onMenuClick, searchValue, setSearchValue, theme, setTheme }) {
             </DropdownMenuTrigger>
 
             <DropdownMenuContent align="end" className="w-64">
+              {/* APPEARANCE */}
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
                   {theme === "dark" ? (
@@ -241,6 +244,7 @@ function Header({ onMenuClick, searchValue, setSearchValue, theme, setTheme }) {
               </DropdownMenuTrigger>
 
               <DropdownMenuContent align="end" className="w-72">
+                {/* USER INFO */}
                 <div className="flex items-center gap-3 px-3 py-3">
                   <Avatar className="size-10">
                     <AvatarImage src={user.imageUrl || user.profilePic} />
@@ -261,14 +265,27 @@ function Header({ onMenuClick, searchValue, setSearchValue, theme, setTheme }) {
 
                 <DropdownMenuSeparator />
 
+                {/* PROFILE */}
                 <DropdownMenuItem onClick={() => navigate("/profile")}>
                   <User className="mr-2 size-4" />
                   Your profile
                 </DropdownMenuItem>
 
+                {/* SETTINGS */}
                 <DropdownMenuItem onClick={() => navigate("/settings")}>
                   <Settings className="mr-2 size-4" />
                   Settings
+                </DropdownMenuItem>
+
+                <DropdownMenuSeparator />
+
+                {/* LOGOUT */}
+                <DropdownMenuItem
+                  onClick={logout}
+                  className="text-red-600 focus:text-red-600 dark:text-red-400 dark:focus:text-red-400"
+                >
+                  <LogOut className="mr-2 size-4" />
+                  Sign out
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
