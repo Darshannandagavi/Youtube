@@ -36,7 +36,7 @@ function ShortComments() {
       setLoading(true);
       setError("");
 
-      const { data } = await API.get(`/comments/short/${id}`);
+      const { data } = await API.get(`/comments/shorts/${id}`);
 
       const items = Array.isArray(data) ? data : data.comments || [];
 
@@ -79,7 +79,7 @@ function ShortComments() {
     try {
       setSubmitting(true);
 
-      const { data } = await API.post(`/comments/short/${id}`, {
+      const { data } = await API.post(`/comments/shorts/${id}`, {
         content: text.trim(),
       });
 
