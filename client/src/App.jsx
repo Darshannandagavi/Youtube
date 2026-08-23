@@ -6,8 +6,8 @@ import UserLayout from "./components/userlayout/UserLayout";
 
 import Home from "./components/userlayout/Home";
 import LikedVideos from "./components/userlayout/LikedVideos";
-import Upload from "./components/userlayout/upload";
 import Shorts from "./components/userlayout/Shorts";
+import Upload from "./components/userlayout/Upload";
 
 const Login = lazy(() => import("./components/guestlayout/Login"));
 const Register = lazy(() => import("./components/guestlayout/Register"));
